@@ -523,26 +523,11 @@ fn contains_word(name: &str, pat: &str) -> bool {
     false
 }
 
-/// Active-window mode: capture only the frontmost window. Candidates are the
-/// app's (pid-matched) non-minimized windows; among them prefer the one whose
-/// title equals the active window's title, then the topmost by z-order — an app
-/// can have several windows (e.g. two Chrome windows) and size says nothing
-/// about which is in front. Returns `None` on any lookup/capture miss so the
-/// caller falls back to a full-screen shot.
+/// Active-window mode: capture only the frontmost window (window selection is
+/// per-platform, see `platform::capture_active_window`). Returns `None` on any
+/// lookup/capture miss so the caller falls back to a full-screen shot.
 fn capture_active_window(db: &Db, dir: &Path, active: &ActiveWindowInfo, now: i64) -> Option<usize> {
-    let windows = xcap::Window::all().ok()?;
-    let title = active.title.as_deref().unwrap_or("");
-    let win = windows
-        .into_iter()
-        .filter(|w| {
-            w.pid().map(|p| p as i64 == active.pid).unwrap_or(false)
-                && !w.is_minimized().unwrap_or(true)
-        })
-        .max_by_key(|w| {
-            let title_match = !title.is_empty() && w.title().map(|t| t == title).unwrap_or(false);
-            (title_match, w.z().unwrap_or(i32::MIN))
-        })?;
-    let img = win.capture_image().ok()?;
+    let img = crate::platform::capture_active_window(active)?;
     let (bytes, w, h) = compress_to_webp(&img)?;
     let path = dir.join(format!("{now}_window.webp"));
     if !write_shot(&path, &bytes) {
@@ -610,33 +595,21 @@ pub fn capture_once(db: &Db, dir: &Path, control: &TrackerControl) -> usize {
         crate::log_info!("screenshot", "active-window capture missed; falling back to full screen");
     }
 
-    let monitors = match xcap::Monitor::all() {
-        Ok(m) => m,
+    let images = match crate::platform::capture_screens() {
+        Ok(imgs) => imgs,
         Err(e) => {
-            crate::log_warn!("screenshot", "enumerate monitors failed: {e}");
+            crate::log_warn!("screenshot", "screen capture failed: {e}");
             shot_report(
-                "could not enumerate monitors",
+                "could not capture the screen",
                 "screenshot.capture",
-                &[("error", e.to_string())],
+                &[("error", e)],
             );
             return 0;
         }
     };
 
     let mut saved = 0;
-    for (i, monitor) in monitors.into_iter().enumerate() {
-        let img = match monitor.capture_image() {
-            Ok(img) => img,
-            Err(e) => {
-                crate::log_warn!("screenshot", "capture failed: {e}");
-                shot_report(
-                    "monitor capture failed",
-                    "screenshot.capture",
-                    &[("error", e.to_string()), ("monitor_index", i.to_string())],
-                );
-                continue;
-            }
-        };
+    for (i, img) in images.into_iter().enumerate() {
         // Compress to a small WebP; store the *encoded* dimensions so width/height
         // match the bytes on disk (and what the backend records).
         let Some((bytes, w, h)) = compress_to_webp(&img) else {
