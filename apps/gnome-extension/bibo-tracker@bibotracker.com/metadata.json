@@ -1,0 +1,8 @@
+{
+  "uuid": "bibo-tracker@bibotracker.com",
+  "name": "BiBoTracking Wayland helper",
+  "description": "Lets the BiBoTracking desktop app read the focused window and take periodic screenshots on GNOME Wayland, where apps cannot do this on their own. Only the BiBoTracking app (ctracking) may call it.",
+  "url": "https://github.com/ngnclht1102/bibo-emplooyee-tracking",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "version": 1
+}

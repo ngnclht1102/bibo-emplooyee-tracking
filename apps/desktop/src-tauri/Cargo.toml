@@ -60,6 +60,11 @@ windows = { version = "0.58", features = [
 ] }
 
 
+# Linux-only: session-bus access for the GNOME Shell extension (Wayland active
+# window + screenshots) and Mutter's IdleMonitor.
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+
 # Backend environment selected at compile time. Resolution order in code is
 # local > staging > production (see settings::DEFAULT_BACKEND_URL). The runtime
 # CTRACKING_BACKEND_URL env var still overrides everything (used in dev).
