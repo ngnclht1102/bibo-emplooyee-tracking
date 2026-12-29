@@ -153,11 +153,11 @@ Issues and PRs are welcome! Useful checks before opening a PR:
 
 ## License
 
-Code published from December 29, 2026 is released under the **GNU AGPL v3.0**. See
+Code from November 14, 2026 onward is released under the **GNU AGPL v3.0**. See
 [`LICENSE`](LICENSE). You can use, self-host and change it for free. If you offer a changed version
 to others over a network, you must share your changes under the same license.
 
-Code published before that date stays available under the MIT License. See [`LICENSE-MIT`](LICENSE-MIT).
+Code from before that date stays available under the MIT License. See [`LICENSE-MIT`](LICENSE-MIT).
 
 ---
 
