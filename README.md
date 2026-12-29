@@ -16,7 +16,7 @@ everything in a clean web dashboard.
 [vs Hubstaff](https://bibotracker.com/#compare) ·
 [Telegram support](https://t.me/bibotracker)
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)
 ![Platform: macOS · Windows](https://img.shields.io/badge/desktop-macOS%20%C2%B7%20Windows-555)
 ![Backend: Go](https://img.shields.io/badge/backend-Go-00ADD8?logo=go&logoColor=white)
 ![Self-hostable](https://img.shields.io/badge/self--hostable-yes-22c55e)
@@ -43,8 +43,9 @@ someone else's cloud. BiBoTracking flips that:
 - 🌍 **7 languages** — English, 简体中文, 日本語, Tiếng Việt, Bahasa Indonesia, Français, Español.
 
 > **Hosted option:** prefer not to run servers? The hosted service at
-> [bibotracker.com](https://bibotracker.com) is free for your first two years, then $1/month.
-> Self-hosting is free, forever.
+> [bibotracker.com](https://bibotracker.com) is free for up to 5 employees, then $19/month
+> (6 to 49 employees) or $49/month (50 or more). Employees are counted across all your teams, and
+> one price covers them all. Self-hosting is free, forever.
 
 ## What it captures
 
@@ -152,7 +153,11 @@ Issues and PRs are welcome! Useful checks before opening a PR:
 
 ## License
 
-Released under the **MIT License**. See [`LICENSE`](LICENSE).
+Code published from December 29, 2026 is released under the **GNU AGPL v3.0**. See
+[`LICENSE`](LICENSE). You can use, self-host and change it for free. If you offer a changed version
+to others over a network, you must share your changes under the same license.
+
+Code published before that date stays available under the MIT License. See [`LICENSE-MIT`](LICENSE-MIT).
 
 ---
 
